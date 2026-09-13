@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Central de notificações da sua conta Palco.">
+  <title>Notificações — Palco</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="pagina-app">
+
+  <!-- ============ Menu lateral "Explorar" ============ -->
+  <div class="drawer-overlay" data-drawer-overlay hidden></div>
+
+  <aside class="drawer" id="menu-explorar" data-drawer aria-label="Explorar">
+    <button class="drawer__fechar" type="button" data-drawer-fechar aria-label="Fechar menu">&times;</button>
+
+    <h2 class="drawer__titulo">EXPLORAR</h2>
+    <p class="drawer__descricao">
+      Descubra vagas, talentos, contratantes e experiências culturais dentro da Palco.
+    </p>
+
+    <div class="drawer__divisor"></div>
+
+    <nav class="drawer__opcoes">
+      <a class="drawer__opcao" href="buscar-vagas.html">
+        <img src="assets/menu-vagas.png" alt="">
+        <span>
+          <span class="drawer__opcao-nome">Vagas</span>
+          <span class="drawer__opcao-desc">Oportunidades abertas para artistas independentes.</span>
+        </span>
+        <span class="drawer__opcao-seta" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="drawer__opcao" href="minhas-candidaturas.html">
+        <img src="assets/icone-candidaturas.svg" alt="">
+        <span>
+          <span class="drawer__opcao-nome">Minhas candidaturas</span>
+          <span class="drawer__opcao-desc">Acompanhe o andamento do que você enviou.</span>
+        </span>
+        <span class="drawer__opcao-seta" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="drawer__opcao" role="link" aria-disabled="true" title="Indisponível nesta versão">
+        <img src="assets/menu-artistas.png" alt="">
+        <span>
+          <span class="drawer__opcao-nome">Artistas</span>
+          <span class="drawer__opcao-desc">Encontre talentos por área, cidade e estilo.</span>
+        </span>
+        <span class="drawer__opcao-seta" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="drawer__opcao" role="link" aria-disabled="true" title="Indisponível nesta versão">
+        <img src="assets/menu-contratantes.png" alt="">
+        <span>
+          <span class="drawer__opcao-nome">Contratantes</span>
+          <span class="drawer__opcao-desc">Veja produtores, instituições e pessoas contratando.</span>
+        </span>
+        <span class="drawer__opcao-seta" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="drawer__opcao" role="link" aria-disabled="true" title="Indisponível nesta versão">
+        <img src="assets/menu-galeria.png" alt="">
+        <span>
+          <span class="drawer__opcao-nome">Galeria Virtual</span>
+          <span class="drawer__opcao-desc">Explore obras, exposições e apresentações digitais.</span>
+        </span>
+        <span class="drawer__opcao-seta" aria-hidden="true">&rsaquo;</span>
+      </a>
+
+      <a class="drawer__opcao" role="link" aria-disabled="true" title="Indisponível nesta versão">
+        <img src="assets/menu-top-semana.png" alt="">
+        <span>
+          <span class="drawer__opcao-nome">Top da Semana</span>
+          <span class="drawer__opcao-desc">Artistas em destaque por atividade e engajamento.</span>
+        </span>
+        <span class="drawer__opcao-seta" aria-hidden="true">&rsaquo;</span>
+      </a>
+    </nav>
+
+    <a class="drawer__cta" href="/vagas">
+      VER TUDO EM EXPLORAR <span aria-hidden="true">&rarr;</span>
+    </a>
+  </aside>
+
+  <!-- ============ Navbar ============ -->
+  <header>
+    <nav class="app-navbar" aria-label="Navegação principal">
+      <button class="app-navbar__hamburguer" type="button"
+              data-drawer-abrir aria-controls="menu-explorar" aria-expanded="false">
+        <span class="sr-only">Abrir menu Explorar</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+
+      <a href="/dashboard">
+        <img class="navbar__logo" src="assets/logo-palco.png" alt="Palco">
+      </a>
+
+      <ul class="app-navbar__menu">
+        <li><a class="navbar__link navbar__link--destaque" href="/vagas">Explorar</a></li>
+        <li><a class="navbar__link" role="link" aria-disabled="true" title="Indisponível nesta versão">Comunidade</a></li>
+        <li><a class="navbar__link" href="/#sobre">Empresa</a></li>
+      </ul>
+
+      <div class="app-navbar__acoes">
+        <a class="app-navbar__icone" role="link" aria-disabled="true" title="Indisponível nesta versão" aria-label="Favoritos">
+          <img src="assets/icone-favoritos.png" alt="">
+        </a>
+
+        <a class="app-navbar__icone" href="notificacoes.html" aria-label="Notificações">
+          <img src="assets/icone-notificacao.png" alt="">
+          <span class="app-navbar__badge" aria-hidden="true"></span>
+        </a>
+
+
+      </div>
+    </nav>
+  </header>
+
+  <main class="busca">
+    <div class="central__cabecalho">
+      <h1 class="busca__titulo">Suas <span class="destaque-magenta">notificações</span></h1>
+      <button class="btn btn--contorno" type="button" data-notificacoes-marcar-todas>
+        Marcar todas como lidas
+      </button>
+    </div>
+
+    <p class="busca__resumo" data-notificacoes-resumo role="status" aria-live="polite"></p>
+
+    <div class="busca__estado" data-notificacoes-carregando hidden>
+      <span class="busca__spinner" aria-hidden="true"></span>
+      <p>Carregando notificações...</p>
+    </div>
+
+    <div class="busca__estado busca__estado--erro" data-notificacoes-erro hidden role="alert">
+      <p data-notificacoes-erro-texto></p>
+      <button class="btn btn--contorno" type="button" data-notificacoes-tentar>Tentar de novo</button>
+    </div>
+
+    <div class="busca__estado" data-notificacoes-vazio hidden>
+      <p>Nenhuma notificação por aqui ainda.</p>
+    </div>
+
+    <ul class="central-lista" data-notificacoes-lista></ul>
+
+    <div class="busca__paginacao">
+      <button class="btn btn--contorno" type="button" data-notificacoes-mais hidden>
+        Carregar mais
+      </button>
+      <p class="busca__fim" data-notificacoes-fim hidden>Você chegou ao fim da lista.</p>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

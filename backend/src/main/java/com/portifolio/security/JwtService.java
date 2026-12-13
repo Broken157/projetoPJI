@@ -4,6 +4,7 @@ import com.portifolio.model.Usuario;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import javax.crypto.SecretKey;
@@ -19,8 +20,18 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private Long expiration;
 
+    @PostConstruct
+    void validarSegredo() {
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException("JWT_SECRET must contain at least 32 UTF-8 bytes.");
+        }
+    }
+
+    private SecretKey chave() {
+        return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+    }
+
     public String gerarToken(Usuario usuario) {
-        SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         return Jwts.builder()
                 .subject(usuario.getEmail())
                 .claim("id", usuario.getId())
@@ -28,14 +39,13 @@ public class JwtService {
                 .claim("nome", usuario.getNome())
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expiration))
-                .signWith(key)
+                .signWith(chave())
                 .compact();
     }
 
     public Claims extrairClaims(String token) {
-        SecretKey key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         return Jwts.parser()
-                .verifyWith(key)
+                .verifyWith(chave())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();

@@ -1,5 +1,7 @@
 # Palco | Da confirmação de candidatura ao histórico
 
+> **Escopo e versão:** este estudo descreve o pacote ZIP da versão candidata FE-03.3, executado localmente. O backend não foi implantado nem utilizado em ambiente externo. O fluxo abaixo registra evidência daquela versão e não foi revalidado contra o estado atual de `main`.
+
 O Palco liga artistas e contratantes por meio de vagas. Neste estudo, uma artista quer se candidatar a uma vaga, retirar a candidatura se mudar de ideia e consultar as tentativas anteriores. O RF06 permite uma recandidatura após a retirada e exige preservar o histórico.
 
 **Minha contribuição no projeto:** elaboração de requisitos funcionais e trabalho no backend e na integração do Palco com a equipe. Este recorte mostra como uma regra de produto chega à API, ao banco e à interface.
@@ -18,6 +20,6 @@ No laboratório da versão candidata FE-03.3, uma artista confirmou a candidatur
 
 ![Tela Minhas candidaturas do Palco com dois registros retirados relativos à vaga fictícia](historico.png)
 
-As capturas usam contas e vaga fictícias. A integração descrita foi homologada em laboratório. Nesta revisão foram reexecutados 19 testes locais do frontend da candidata, incluindo o cenário que habilita a recandidatura e bloqueia a terceira tentativa.
+As capturas usam contas e vaga fictícias. A integração descrita foi executada localmente no pacote ZIP FE-03.3; não houve implantação externa. A revisão da candidata FE-03.3 registrou 19 testes locais do frontend, incluindo o cenário que habilita a recandidatura e bloqueia a terceira tentativa. Esse resultado pertence àquela versão e não foi repetido nesta alteração.
 
 [Simular a regra de candidatura no navegador](https://broken157.github.io/demonstracoes-projetos/palco/).

@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CandidaturaRepository extends JpaRepository<Candidatura, Long> {
     List<Candidatura> findByVagaId(Long vagaId);
+    List<Candidatura> findByVaga_Contratante_UsuarioId(Long usuarioId);
     List<Candidatura> findByArtistaUsuarioId(Long usuarioId);
     boolean existsByVagaIdAndArtistaUsuarioId(Long vagaId, Long usuarioId);
 
